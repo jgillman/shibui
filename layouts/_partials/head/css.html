@@ -1,9 +1,13 @@
-{{- with resources.Get "css/main.css" }}
+{{ $themeStyles := resources.Get "css/main.css" }}
+{{ $customStyles := resources.Get "css/custom.css" }}
+{{ $css := slice $themeStyles $customStyles | resources.Concat "css/bundle.css" }}
+
+{{- with $css }}
   {{- if hugo.IsDevelopment }}
     <link rel="stylesheet" href="{{ .RelPermalink }}">
   {{- else }}
     {{- with . | minify | fingerprint }}
       <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
-    {{- end }}
-  {{- end }}
+    {{- end  }}
+  {{- end  }}
 {{- end }}
